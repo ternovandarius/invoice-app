@@ -1,0 +1,38 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id       Int     @id @default(autoincrement())
+  email    String  @unique
+  password String
+  name     String
+
+  invoices Invoice[]
+
+  @@map("users")
+}
+
+model Invoice {
+  id          Int      @id @default(autoincrement())
+  vendorName  String   @map("vendor_name")
+  amount      Decimal  @db.Decimal(12, 2)
+  dueDate     DateTime @map("due_date") @db.Date
+  description String?
+  paid        Boolean  @default(false)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  userId Int  @map("user_id")
+  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, dueDate])
+  @@map("invoices")
+}

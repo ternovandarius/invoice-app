@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* periwinkle, taken from the mockup's table header and sidebar */
+  --color-brand-50: #f2f4fe;
+  --color-brand-100: #e4e8fc;
+  --color-brand-200: #ccd3f9;
+  --color-brand-300: #b0bbf3;
+  --color-brand-400: #8f9de7;
+  --color-brand-500: #6e7edb;
+  --color-brand-600: #5866c8;
+  --color-brand-700: #4651a5;
+  --color-brand-800: #363e80;
+  --color-brand-900: #262c5c;
+  --color-brand-950: #171a38;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-100 text-stone-800 antialiased dark:bg-brand-950 dark:text-stone-200;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+}
